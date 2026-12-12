@@ -10,17 +10,53 @@ The default content is derived from [`cv.tex`](./cv.tex).
 | File | Purpose |
 | --- | --- |
 | `src/data/profile.json` | Name, title, location, email, social links |
-| `src/content/about.md` | Markdown "About" section |
+| `src/data/about.md` | Markdown "About" section |
 | `src/data/experience.json` | Work history |
 | `src/data/projects.json` | Projects |
 | `src/data/education.json` | Education |
 | `src/data/skills.json` | Skill groups |
 | `src/data/certifications.json` | Certifications |
+| `src/content/blog/*.md` | Blog posts (Astro content collection) |
 
 Edit these files to update the site — no component changes required.
 
 > The email and social links in `profile.json` are placeholders copied from the
 > template. Update them with your real details.
+
+## Pages
+
+| Route | Source | Purpose |
+| --- | --- | --- |
+| `/` | `src/pages/index.astro` | Home page with section anchors |
+| `/projects` | `src/pages/projects/index.astro` | Project list |
+| `/projects/[slug]` | `src/pages/projects/[slug].astro` | Project detail |
+| `/blog` | `src/pages/blog/index.astro` | Blog index |
+| `/blog/[slug]` | `src/pages/blog/[slug].astro` | Blog post |
+
+## Blog posts
+
+Blog posts live in `src/content/blog/` as Markdown files. The collection schema
+is defined in `src/content.config.ts`:
+
+```md
+---
+title: 'Your post title'
+description: 'A short summary shown on the index page.'
+publishDate: 2025-11-18
+tags: ['backend']
+---
+```
+
+Frontmatter is validated at build time — a missing or malformed field fails
+the build rather than rendering a broken page. Set `draft: true` to keep a post
+out of the published list.
+
+## Scroll animations
+
+Elements marked with `data-reveal` fade and rise into view once, driven by an
+`IntersectionObserver` in `src/components/Reveal.astro`. Groups marked with
+`data-reveal-group` stagger their children. Animations are disabled for
+visitors who prefer reduced motion.
 
 ## Commands
 

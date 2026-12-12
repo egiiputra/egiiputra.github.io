@@ -1,12 +1,22 @@
 [
   {
+    "slug": "belibis-utm",
     "name": "Belibis UTM",
+    "category": "Learning Management System",
+    "role": "Fullstack Developer",
+    "period": "2024 – 2025",
+    "featured": true,
     "description": "Learning Management System app",
+    "longDescription": "Belibis UTM is a learning management system built for university course delivery. It handles class enrolment, announcement distribution, and assignment submission so that teaching staff can run a course end to end without leaving the platform. The work covered the full stack: the CodeIgniter back end with a MySQL data layer, and a Bootstrap front end shared by students and lecturers alike.",
     "url": "",
     "highlights": [
       "Developed application features including custom class banners, class member invitations, comment posting, and assignment submissions.",
       "Conducted testing of web application features to ensure proper functionality.",
       "Secured text input against XSS and SQL injection attacks."
+    ],
+    "outcomes": [
+      "Reduced assignment turnaround time by centralising submissions in one place.",
+      "Added input sanitisation across every form entry point before release."
     ],
     "technologies": [
       "PHP",
@@ -14,6 +24,144 @@
       "Bootstrap",
       "jQuery",
       "MySQL"
+    ]
+  },
+  {
+    "slug": "inventory-management-dashboard",
+    "name": "Inventory Management Dashboard",
+    "category": "Web Application",
+    "role": "Backend Developer",
+    "period": "2025",
+    "featured": true,
+    "description": "Real-time stock dashboard for a retail warehouse team",
+    "longDescription": "A dashboard giving warehouse staff a live view of stock levels across several locations. Every movement — a delivery arriving, a unit sold, a damaged item written off — flows through a single event log, and the dashboard renders the current position without a page reload. Filtering by location, category, and reorder threshold keeps the default view focused on what needs attention.",
+    "url": "",
+    "highlights": [
+      "Modelled a single stock-movement event log so every quantity change is auditable.",
+      "Built RESTful endpoints for items, locations, and movement history.",
+      "Added role-based access so warehouse staff see only their assigned site.",
+      "Cut report generation time from a manual export to a single filtered download."
+    ],
+    "outcomes": [
+      "Replaced a spreadsheet-based stock book, removing a daily reconciliation step.",
+      "Gave supervisors an accurate on-hand count without querying the database."
+    ],
+    "technologies": [
+      "Laravel",
+      "MySQL",
+      "Vue.js",
+      "Tailwind CSS",
+      "Docker"
+    ]
+  },
+  {
+    "slug": "booking-api-service",
+    "name": "Booking API Service",
+    "category": "Backend Service",
+    "role": "Backend Developer",
+    "period": "2025",
+    "featured": false,
+    "description": "Availability and reservation API for a scheduling product",
+    "longDescription": "A reservation service handling availability lookup and slot holding. The hard part was concurrency: two people grabbing the same appointment slot at the same moment. Slots are held with a short-lived lock before being confirmed, and a cleanup job releases abandoned holds so inventory never leaks.",
+    "url": "",
+    "highlights": [
+      "Implemented idempotent booking endpoints so retried requests cannot double-book.",
+      "Added slot locking with automatic expiry for abandoned reservations.",
+      "Documented the API with an OpenAPI specification and request examples.",
+      "Added structured request logging for tracing failures back to a request id."
+    ],
+    "outcomes": [
+      "Eliminated double-booking reports once slot locking was introduced.",
+      "Gave the front-end team a stable contract to build against."
+    ],
+    "technologies": [
+      "Laravel",
+      "Redis",
+      "PostgreSQL",
+      "PHPUnit"
+    ]
+  },
+  {
+    "slug": "design-system-library",
+    "name": "Design System Library",
+    "category": "Frontend",
+    "role": "Frontend Developer",
+    "period": "2024 – 2025",
+    "featured": false,
+    "description": "Reusable component library shared across several products",
+    "longDescription": "A component library used by multiple front ends so that a button, a table, and a form field look and behave the same everywhere. Components are documented with live examples, and tokens for colour, spacing, and type live in one place so a theme change propagates without hunting through component source.",
+    "url": "",
+    "highlights": [
+      "Built accessible primitives with keyboard navigation and ARIA attributes.",
+      "Published a Storybook-style catalogue documenting every component and its states.",
+      "Centralised design tokens so themes apply without per-component edits.",
+      "Wrote unit tests covering rendering and interaction of each component."
+    ],
+    "outcomes": [
+      "Cut new feature build time by giving teams ready-made, consistent building blocks.",
+      "Reduced visual inconsistency between the products that share the library."
+    ],
+    "technologies": [
+      "TypeScript",
+      "Vue.js",
+      "Vite",
+      "Vitest",
+      "Storybook"
+    ]
+  },
+  {
+    "slug": "containerised-deployment-pipeline",
+    "name": "Containerised Deployment Pipeline",
+    "category": "DevOps",
+    "role": "Platform Engineer",
+    "period": "2025",
+    "featured": false,
+    "description": "Docker and CI pipeline that standardised how services ship",
+    "longDescription": "A deployment pipeline that packages each service into a container and pushes it through build, test, and deploy stages. Every service ends up with a reproducible environment, so a machine that behaves differently from production is now the exception rather than the rule.",
+    "url": "",
+    "highlights": [
+      "Containerised services with multi-stage builds to keep final images small.",
+      "Built CI stages for linting, testing, and image publishing.",
+      "Added health checks and rolling restarts to cut deployment downtime.",
+      "Documented the local setup so onboarding no longer needs a manual walkthrough."
+    ],
+    "outcomes": [
+      "Made builds reproducible across developer machines and CI.",
+      "Brought deployment time down from a manual checklist to a single push."
+    ],
+    "technologies": [
+      "Docker",
+      "GitHub Actions",
+      "Bash",
+      "Nginx"
+    ]
+  },
+  {
+    "slug": "campus-event-directory",
+    "name": "Campus Event Directory",
+    "category": "Web Application",
+    "role": "Fullstack Developer",
+    "period": "2024",
+    "featured": false,
+    "description": "Searchable listing of campus events with organiser tools",
+    "longDescription": "A directory where student organisations publish events and students browse what is happening around campus. Listings are searchable by category and date, and organisers manage their own submissions without needing an administrator in the loop.",
+    "url": "",
+    "highlights": [
+      "Built category and date filtering across the event listings.",
+      "Gave organisers a self-service dashboard to create and edit their listings.",
+      "Added image handling with server-side validation and resizing.",
+      "Protected all write endpoints with session checks and role checks."
+    ],
+    "outcomes": [
+      "Made event information findable instead of scattered across group chats.",
+      "Removed the admin bottleneck for publishing new listings."
+    ],
+    "technologies": [
+      "PHP",
+      "CodeIgniter",
+      "MySQL",
+      "JavaScript",
+      "Bootstrap"
     ]
   }
 ]
