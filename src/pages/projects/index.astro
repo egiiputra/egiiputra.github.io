@@ -5,9 +5,6 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Reveal from '../../components/Reveal.astro';
 import projects from '../../data/projects.json';
-
-const featured = projects.filter((project) => project.featured);
-const rest = projects.filter((project) => !project.featured);
 ---
 
 <BaseLayout
@@ -31,43 +28,21 @@ const rest = projects.filter((project) => !project.featured);
       </p>
     </div>
 
-    {
-      featured.length > 0 && (
-        <section class="mt-12">
-          <h2 class="section-heading">Featured</h2>
-          <div class="grid gap-4 sm:grid-cols-2" data-reveal-group>
-            {featured.map((project) => (
-              <ProjectCard
-                slug={project.slug}
-                name={project.name}
-                category={project.category}
-                description={project.description}
-                technologies={project.technologies}
-              />
-            ))}
-          </div>
-        </section>
-      )
-    }
-
-    {
-      rest.length > 0 && (
-        <section class="mt-12">
-          <h2 class="section-heading">More work</h2>
-          <div class="grid gap-4 sm:grid-cols-2" data-reveal-group>
-            {rest.map((project) => (
-              <ProjectCard
-                slug={project.slug}
-                name={project.name}
-                category={project.category}
-                description={project.description}
-                technologies={project.technologies}
-              />
-            ))}
-          </div>
-        </section>
-      )
-    }
+    <section class="mt-12">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
+        {
+          projects.map((project) => (
+            <ProjectCard
+              slug={project.slug}
+              name={project.name}
+              category={project.category}
+              description={project.description}
+              technologies={project.technologies}
+            />
+          ))
+        }
+      </div>
+    </section>
 
     <SiteFooter />
   </main>

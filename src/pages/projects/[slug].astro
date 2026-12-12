@@ -56,8 +56,14 @@ const next = projects[(index + 1) % projects.length];
       </h1>
       <div class="meta-row mt-4">
         <span>{project.role}</span>
-        <span aria-hidden="true">·</span>
-        <span>{project.period}</span>
+        {
+          project.period && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{project.period}</span>
+            </>
+          )
+        }
       </div>
     </header>
 

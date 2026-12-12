@@ -1,11 +1,13 @@
 ---
 import projects from '../data/projects.json';
 import ProjectCard from './ProjectCard.astro';
+
+const selected = projects.filter((project) => project.selected);
 ---
 
 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
   {
-    projects.map((project) => (
+    selected.map((project) => (
       <ProjectCard
         slug={project.slug}
         name={project.name}
