@@ -1,31 +1,26 @@
 [
   {
     "category": "Languages",
-    "items": ["JavaScript", "TypeScript", "Python", "PHP", "Go"]
+    "items": ["JavaScript", "TypeScript", "Python", "PHP", "Go", "SQL"]
   },
   {
-    "category": "Technologies",
-    "items": [
-      "React.js",
-      "Next.js",
-      "Vue.js",
-      "Laravel",
-      "MySQL",
-      "PostgreSQL",
-      "GitHub",
-      "Postman",
-      "Figma"
-    ]
+    "category": "Frontend",
+    "items": ["React.js", "Next.js", "Vue.js", "Tailwind CSS", "jQuery"]
   },
   {
-    "category": "Tools & Infrastructure",
-    "items": [
-      "Nginx",
-      "GraphQL",
-      "REST API",
-      "Docker",
-      "Redis",
-      "Kubernetes"
-    ]
+    "category": "Backend",
+    "items": ["Laravel", "CodeIgniter", "GraphQL", "REST API"]
+  },
+  {
+    "category": "Databases",
+    "items": ["MySQL", "PostgreSQL", "Redis"]
+  },
+  {
+    "category": "DevOps & Infrastructure",
+    "items": ["Docker", "Kubernetes", "Nginx", "GitHub Actions", "Git"]
+  },
+  {
+    "category": "Tools & Design",
+    "items": ["Postman", "Figma"]
   }
 ]

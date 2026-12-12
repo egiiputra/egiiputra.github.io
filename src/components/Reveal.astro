@@ -1,0 +1,45 @@
+---
+/**
+ * Scroll-reveal helper.
+ *
+ * Marks elements with `data-reveal` (or a group of children with
+ * `data-reveal-group`) so they fade and rise into view once they enter
+ * the viewport. The observer lives here so every page shares one copy of
+ * the script — Astro de-duplicates bundled component scripts.
+ *
+ * Usage:
+ *   <div data-reveal>…</div>
+ *   <div data-reveal-group>…</div>
+ */
+---
+
+<script>
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  const revealAll = () => {
+    document
+      .querySelectorAll('[data-reveal], [data-reveal-group]')
+      .forEach((el) => el.classList.add('is-visible'));
+  };
+
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    revealAll();
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' }
+    );
+
+    document
+      .querySelectorAll('[data-reveal], [data-reveal-group]')
+      .forEach((el) => observer.observe(el));
+  }
+</script>

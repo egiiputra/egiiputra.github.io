@@ -1,19 +1,99 @@
 [
   {
+    "slug": "lensa-uu-dpr-ri",
+    "name": "Lensa UU DPR RI",
+    "category": "Legal Information Portal",
+    "role": "Fullstack Developer",
+    "period": "",
+    "selected": true,
+    "description": "Legal information documentation portal for the Indonesian House of Representatives (DPR RI).",
+    "longDescription": "Lensa UU DPR RI is a public legal-information portal for browsing Indonesian legislation. A Python data pipeline converts 765 schema-validated Excel/Word documents into JSON and seeds them into a normalised MySQL schema, while a consolidated-text engine merges amendment patches into base statutes at pasal/ayat granularity with per-clause status tracking and versioning.",
+    "url": "",
+    "highlights": [
+      "Engineered a Python data pipeline that converted 765 Excel/Word schema-validated documents into JSON and seeded them into a normalized MySQL schema.",
+      "Built a consolidated-text engine that merges amendment patches into base statutes at pasal/ayat granularity with per-clause status tracking and versioning.",
+      "Optimized performance by lazy-loading tabs via AJAX, caching homepage queries, and streaming PDF/scan attachments from MinIO/S3 with local fallback."
+    ],
+    "outcomes": [],
+    "technologies": [
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "Tailwind CSS",
+      "Alpine.js",
+      "Python"
+    ]
+  },
+  {
+    "slug": "teman-hati",
+    "name": "Teman Hati",
+    "category": "Psychology Consultation Platform",
+    "role": "Fullstack Developer",
+    "period": "",
+    "selected": true,
+    "description": "Back-office platform covering the full psychological-consultation lifecycle.",
+    "longDescription": "Teman Hati is a full-stack back-office platform for managing the entire psychological-consultation lifecycle. Sensitive PII and medical data are protected with searchable encryption, and a database-driven role-based access matrix governs which of the platform's modules each role can reach.",
+    "url": "",
+    "highlights": [
+      "Built a full-stack platform covering the entire psychological-consultation lifecycle.",
+      "Implemented searchable encryption for PII and medical data via a custom HMAC-SHA256 blind-index trait, aligned with UU PDP / ISO 27001, plus a dual-layer audit trail.",
+      "Designed a DB-driven RBAC matrix (4 roles × 17 modules) and a block-based letter builder with a custom client-side jsPDF engine for multi-page A4 documents."
+    ],
+    "outcomes": [],
+    "technologies": [
+      "PHP",
+      "Laravel",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "Alpine.js"
+    ]
+  },
+  {
+    "slug": "belibis-utm",
     "name": "Belibis UTM",
-    "description": "Learning Management System app",
+    "category": "Learning Management System",
+    "role": "Fullstack Developer",
+    "period": "",
+    "selected": true,
+    "description": "Learning management system app for university course delivery.",
+    "longDescription": "Belibis UTM is a learning management system built for university course delivery, covering class management, member invitations, announcements, comments, and assignment submission.",
     "url": "",
     "highlights": [
       "Developed application features including custom class banners, class member invitations, comment posting, and assignment submissions.",
       "Conducted testing of web application features to ensure proper functionality.",
       "Secured text input against XSS and SQL injection attacks."
     ],
+    "outcomes": [],
     "technologies": [
       "PHP",
       "CodeIgniter",
       "Bootstrap",
       "jQuery",
       "MySQL"
+    ]
+  },
+  {
+    "slug": "leukemia-lens",
+    "name": "Leukemia Lens",
+    "category": "Machine Learning Web App",
+    "role": "Developer",
+    "period": "",
+    "selected": false,
+    "description": "Web app for leukemia image classification powered by a CNN model.",
+    "longDescription": "Leukemia Lens is a web application for classifying leukemia from images. A convolutional neural network trained with the GoogLeNet architecture powers the predictions, served through a FastAPI backend and a React front end, with batch inference that exports results to CSV.",
+    "url": "https://github.com/egiiputra/leukemia-lens",
+    "highlights": [
+      "Trained a CNN model using the GoogLeNet architecture, achieving 99.5% accuracy.",
+      "Built the web interface with the React library.",
+      "Developed a batch inference feature that saves results into CSV files."
+    ],
+    "outcomes": [],
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "TensorFlow",
+      "JavaScript",
+      "React"
     ]
   }
 ]
