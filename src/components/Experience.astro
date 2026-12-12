@@ -2,42 +2,57 @@
 import experience from '../data/experience.json';
 ---
 
-<div class="divide-y divide-border">
+<ol class="relative space-y-4">
+  <span
+    class="absolute top-4 bottom-4 left-[7px] w-px bg-border"
+    aria-hidden="true"
+  >
+  </span>
+
   {
     experience.map((job) => (
-      <article class="py-7 first:pt-0 last:pb-0">
-        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h3 class="text-base font-semibold tracking-tight">
-            {job.role}
-            <span class="font-normal text-muted"> · {job.company}</span>
-          </h3>
-          <span class="text-xs font-medium whitespace-nowrap text-muted">
-            {job.period}
-          </span>
-        </div>
+      <li class="relative pl-8">
+        <span
+          class="absolute top-6 left-0 flex h-3.5 w-3.5 items-center justify-center border border-accent bg-surface"
+          aria-hidden="true"
+        >
+          <span class="h-1.5 w-1.5 bg-accent" />
+        </span>
 
-        {job.location && <p class="mt-1 text-sm text-muted">{job.location}</p>}
-
-        <ul class="mt-4 space-y-2 text-sm text-muted">
-          {job.highlights.map((item) => (
-            <li class="flex gap-2.5">
-              <span
-                class="mt-[0.55rem] h-1.5 w-1.5 shrink-0 bg-accent/60"
-                aria-hidden="true"
-              />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-
-        {job.technologies.length > 0 && (
-          <div class="mt-5 flex flex-wrap gap-1.5">
-            {job.technologies.map((tech) => (
-              <span class="chip">{tech}</span>
-            ))}
+        <article class="card p-5">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 class="text-base font-semibold tracking-tight">
+              {job.role}
+              <span class="font-normal text-muted"> · {job.company}</span>
+            </h3>
+            <span class="text-xs font-medium whitespace-nowrap text-muted">
+              {job.period}
+            </span>
           </div>
-        )}
-      </article>
+
+          {job.location && <p class="mt-1 text-sm text-muted">{job.location}</p>}
+
+          <ul class="mt-4 space-y-2 text-sm text-muted">
+            {job.highlights.map((item) => (
+              <li class="flex gap-2.5">
+                <span
+                  class="mt-[0.55rem] h-1.5 w-1.5 shrink-0 bg-accent/60"
+                  aria-hidden="true"
+                />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          {job.technologies.length > 0 && (
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              {job.technologies.map((tech) => (
+                <span class="chip">{tech}</span>
+              ))}
+            </div>
+          )}
+        </article>
+      </li>
     ))
   }
-</div>
+</ol>

@@ -122,12 +122,24 @@
   }
 
   .section-heading {
-    @apply mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.14em] text-muted uppercase;
+    @apply mb-5 flex items-center gap-3 text-base font-semibold tracking-[0.08em] text-text uppercase sm:text-lg;
   }
 
   .section-heading::before {
-    content: '//';
+    content: '#';
     @apply font-mono text-accent;
+  }
+
+  h2.section-heading::before {
+    content: '##';
+  }
+
+  h3.section-heading::before {
+    content: '###';
+  }
+
+  h4.section-heading::before {
+    content: '####';
   }
 
   .section-heading::after {
@@ -174,7 +186,7 @@
   }
 
   .prose-post h2::before {
-    content: '# ';
+    content: '## ';
     @apply text-accent;
   }
 
@@ -183,7 +195,7 @@
   }
 
   .prose-post h3::before {
-    content: '## ';
+    content: '### ';
     @apply text-accent/70;
   }
 
