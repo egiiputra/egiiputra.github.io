@@ -8,44 +8,55 @@
 /* Light values live on :root, dark values on .dark, then both get     */
 /* mapped into Tailwind's theme so they are usable as normal           */
 /* utilities (bg-surface, text-muted, border-border, ...).             */
+/* Programming / terminal look: monospace type, sharp corners, a       */
+/* blue prompt accent, flat bordered surfaces — no gradients.          */
 /* ------------------------------------------------------------------ */
 :root {
   color-scheme: light;
 
-  --bg: #fbfcfe;
+  --bg: #f6f6f6;
   --surface: #ffffff;
-  --surface-2: #f1f5f9;
-  --text: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
+  --surface-2: #ececec;
+  --text: #071320;
+  --muted: #38485a;
+  --border: #5b9ecb;
 
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-soft: #eef2ff;
+  --accent: #14507a;
+  --accent-hover: #0f3e5f;
+  --accent-soft: #d6eaf8;
   --accent-contrast: #ffffff;
+  --accent-mid: #4a93c9;
+
+  --radius: 0px;
+  --shadow-card: 0 1px 0 rgb(15 23 42 / 0.04);
+  --shadow-header: 0 1px 3px rgb(15 23 42 / 0.07);
 }
 
 .dark {
   color-scheme: dark;
 
-  --bg: #070b14;
-  --surface: #0f172a;
-  --surface-2: #1e293b;
-  --text: #e2e8f0;
-  --muted: #94a3b8;
-  --border: #24303f;
+  --bg: #121212;
+  --surface: #1c1c1c;
+  --surface-2: #1c1c1c;
+  --text: #e8f0f7;
+  --muted: #a3b3c3;
+  --border: #426f99;
 
-  --accent: #818cf8;
-  --accent-hover: #a5b4fc;
-  --accent-soft: #1e1b4b;
-  --accent-contrast: #0b1120;
+  --accent: #9cc9e8;
+  --accent-hover: #c6e2f4;
+  --accent-soft: #14293c;
+  --accent-contrast: #04101a;
+  --accent-mid: #b7d8ee;
+
+  --shadow-card: 0 1px 0 rgb(0 0 0 / 0.4);
+  --shadow-header: 0 1px 3px rgb(0 0 0 / 0.45);
 }
 
 @theme inline {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
-    Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas,
-    monospace;
+  --font-sans: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo,
+    Consolas, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo,
+    Consolas, monospace;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -58,6 +69,11 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
   --color-accent-contrast: var(--accent-contrast);
+  --color-accent-mid: var(--accent-mid);
+
+  --radius-card: var(--radius);
+  --shadow-card: var(--shadow-card);
+  --shadow-header: var(--shadow-header);
 }
 
 /* ------------------------------------------------------------------ */
@@ -72,6 +88,8 @@
 
   body {
     @apply bg-bg text-text font-sans antialiased;
+    font-feature-settings: 'zero', 'cv01';
+    text-rendering: optimizeLegibility;
   }
 
   a {
@@ -85,7 +103,7 @@
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-    border-radius: 0.25rem;
+    border-radius: 0;
   }
 
   ::selection {
@@ -99,15 +117,32 @@
 /* ------------------------------------------------------------------ */
 @layer components {
   .chip {
-    @apply inline-flex items-center rounded-full border border-transparent bg-accent-soft px-2.5 py-1 text-xs font-medium text-accent;
+    @apply inline-flex items-center rounded-none border border-accent-mid bg-accent-soft px-2.5 py-1 text-xs font-medium text-accent;
   }
 
   .chip-neutral {
-    @apply inline-flex items-center rounded-full border border-border bg-surface-2 px-3 py-1 text-xs font-medium text-text;
+    @apply inline-flex items-center rounded-none border border-accent-mid bg-accent-soft px-3 py-1 text-xs font-medium text-accent;
   }
 
   .section-heading {
-    @apply mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.14em] text-muted uppercase;
+    @apply mb-5 flex items-center gap-3 text-base font-semibold tracking-[0.08em] text-text uppercase sm:text-lg;
+  }
+
+  .section-heading::before {
+    content: '#';
+    @apply font-mono text-accent;
+  }
+
+  h2.section-heading::before {
+    content: '##';
+  }
+
+  h3.section-heading::before {
+    content: '###';
+  }
+
+  h4.section-heading::before {
+    content: '####';
   }
 
   .section-heading::after {
@@ -116,7 +151,7 @@
   }
 
   .prose-about {
-    @apply text-[0.975rem] leading-relaxed text-muted;
+    @apply text-[0.95rem] leading-relaxed text-muted;
   }
 
   .prose-about p {
@@ -125,5 +160,155 @@
 
   .prose-about p:last-child {
     @apply mb-0;
+  }
+
+  /* Flat, sharp, bordered card — no radius, no gradient. */
+  .card {
+    @apply rounded-none border border-border bg-surface shadow-card;
+  }
+
+  .card-hover {
+    @apply transition duration-150 hover:-translate-y-0.5 hover:border-accent-mid;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-none border border-accent-mid bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent;
+  }
+
+  .meta-row {
+    @apply flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-muted;
+  }
+
+  /* Reading-friendly typography for rendered Markdown. */
+  .prose-post {
+    @apply text-[0.95rem] leading-relaxed text-muted;
+  }
+
+  .prose-post h2 {
+    @apply mt-10 mb-3 text-lg font-semibold tracking-tight text-text;
+  }
+
+  .prose-post h2::before {
+    content: '## ';
+    @apply text-accent;
+  }
+
+  .prose-post h3 {
+    @apply mt-8 mb-2 text-base font-semibold tracking-tight text-text;
+  }
+
+  .prose-post h3::before {
+    content: '### ';
+    @apply text-accent/70;
+  }
+
+  .prose-post p {
+    @apply mb-4;
+  }
+
+  .prose-post a {
+    @apply font-medium underline underline-offset-2;
+  }
+
+  .prose-post ul {
+    @apply mb-4 space-y-2 pl-1;
+  }
+
+  .prose-post ul > li {
+    @apply relative pl-5;
+  }
+
+  .prose-post ul > li::before {
+    content: '';
+    @apply absolute top-[0.6rem] left-0 h-1.5 w-1.5 bg-accent/70;
+  }
+
+  .prose-post ol {
+    @apply mb-4 list-decimal space-y-2 pl-5;
+  }
+
+  .prose-post blockquote {
+    @apply my-5 border-l-2 border-accent bg-surface-2 py-2 pr-4 pl-4 text-text italic;
+  }
+
+  .prose-post code {
+    @apply rounded-none border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[0.85em] text-accent;
+  }
+
+  .prose-post pre {
+    @apply mb-5 overflow-x-auto rounded-none border border-border bg-surface-2 p-4;
+  }
+
+  .prose-post pre code {
+    @apply border-0 bg-transparent p-0 text-text;
+  }
+
+  .prose-post hr {
+    @apply my-8 border-border;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Scroll reveal                                                       */
+/* Elements marked with `data-reveal` fade and rise into view once.   */
+/* ------------------------------------------------------------------ */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger children of a revealed group. */
+.reveal-group > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.reveal-group.is-visible > * {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-group.is-visible > *:nth-child(1) {
+  transition-delay: 0ms;
+}
+.reveal-group.is-visible > *:nth-child(2) {
+  transition-delay: 60ms;
+}
+.reveal-group.is-visible > *:nth-child(3) {
+  transition-delay: 120ms;
+}
+.reveal-group.is-visible > *:nth-child(4) {
+  transition-delay: 180ms;
+}
+.reveal-group.is-visible > *:nth-child(5) {
+  transition-delay: 240ms;
+}
+.reveal-group.is-visible > *:nth-child(6) {
+  transition-delay: 300ms;
+}
+
+/* Respect users who ask for less motion — show everything immediately. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal-group > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
