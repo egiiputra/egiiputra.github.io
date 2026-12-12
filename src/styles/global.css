@@ -14,18 +14,18 @@
 :root {
   color-scheme: light;
 
-  --bg: #f0f8ff;
+  --bg: #f6f6f6;
   --surface: #ffffff;
-  --surface-2: #d6eaf8;
-  --text: #0b1220;
-  --muted: #4a5b6b;
-  --border: #aed6f1;
+  --surface-2: #ececec;
+  --text: #071320;
+  --muted: #38485a;
+  --border: #5b9ecb;
 
-  --accent: #1b5c86;
-  --accent-hover: #144a6b;
+  --accent: #14507a;
+  --accent-hover: #0f3e5f;
   --accent-soft: #d6eaf8;
   --accent-contrast: #ffffff;
-  --accent-mid: #85c1e9;
+  --accent-mid: #4a93c9;
 
   --radius: 0px;
   --shadow-card: 0 1px 0 rgb(15 23 42 / 0.04);
@@ -35,18 +35,18 @@
 .dark {
   color-scheme: dark;
 
-  --bg: #0a0f17;
-  --surface: #0f1620;
-  --surface-2: #17202c;
-  --text: #d7e0ea;
-  --muted: #8593a6;
-  --border: #24455f;
+  --bg: #121212;
+  --surface: #1c1c1c;
+  --surface-2: #1c1c1c;
+  --text: #e8f0f7;
+  --muted: #a3b3c3;
+  --border: #426f99;
 
-  --accent: #85c1e9;
-  --accent-hover: #aed6f1;
-  --accent-soft: #122638;
-  --accent-contrast: #06121c;
-  --accent-mid: #aed6f1;
+  --accent: #9cc9e8;
+  --accent-hover: #c6e2f4;
+  --accent-soft: #14293c;
+  --accent-contrast: #04101a;
+  --accent-mid: #b7d8ee;
 
   --shadow-card: 0 1px 0 rgb(0 0 0 / 0.4);
   --shadow-header: 0 1px 3px rgb(0 0 0 / 0.45);
@@ -121,7 +121,7 @@
   }
 
   .chip-neutral {
-    @apply inline-flex items-center rounded-none border border-border bg-surface-2 px-3 py-1 text-xs font-medium text-text;
+    @apply inline-flex items-center rounded-none border border-accent-mid bg-accent-soft px-3 py-1 text-xs font-medium text-accent;
   }
 
   .section-heading {
@@ -172,7 +172,7 @@
   }
 
   .badge {
-    @apply inline-flex items-center rounded-none border border-border bg-surface-2 px-2 py-0.5 text-xs font-medium text-muted;
+    @apply inline-flex items-center rounded-none border border-accent-mid bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent;
   }
 
   .meta-row {
