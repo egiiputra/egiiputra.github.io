@@ -41,6 +41,7 @@ const minutes = Math.max(1, Math.round(words / 220));
 <BaseLayout
   title={`${post.data.title} — Blog`}
   description={post.data.description}
+  ogImage={`${base}/og/blog/${post.id}.png`}
 >
   <SiteHeader />
 
