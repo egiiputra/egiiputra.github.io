@@ -1,6 +1,7 @@
 ---
 title: 'Replacing a Hand-Rolled PHP Runtime With serversideup/php'
 description: 'How a Laravel Dockerfile went from a manually assembled nginx + php-fpm image to a single maintained base image, and the nginx gotcha that came with it.'
+routeSlug: replacing-hand-rolled-php-runtime
 publishDate: 2025-12-10
 tags: ['docker', 'laravel', 'devops']
 ---

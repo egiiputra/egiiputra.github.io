@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import fontUrl from '../assets/jetbrains-mono.woff2?url';
+import { getLang, switchLocalePath } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
 
 interface Props {
   title: string;
@@ -8,26 +11,44 @@ interface Props {
 }
 
 const { title, description, ogImage } = Astro.props;
+const lang = getLang(Astro);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const favicon = `${base}/favicon.svg`;
 const ogImageUrl = new URL(
   ogImage ?? `${base}/og-default.png`,
   Astro.site
 ).toString();
+const alternate = (target: Lang) =>
+  new URL(switchLocalePath(Astro.url.pathname, target), Astro.site).toString();
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href={favicon} />
+    <link
+      rel="preload"
+      href={fontUrl}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="canonical" href={Astro.url} />
+    <link rel="alternate" hreflang="en" href={alternate('en')} />
+    <link rel="alternate" hreflang="id" href={alternate('id')} />
+    <link rel="alternate" hreflang="x-default" href={alternate('en')} />
     <title>{title}</title>
     <meta name="description" content={description} />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
+    <meta
+      property="og:locale:alternate"
+      content={lang === 'id' ? 'en_US' : 'id_ID'}
+    />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
@@ -38,13 +59,6 @@ const ogImageUrl = new URL(
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
-    />
 
     <script is:inline>
       (() => {

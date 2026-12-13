@@ -4,12 +4,8 @@
     "items": ["JavaScript", "TypeScript", "Python", "PHP", "Go", "SQL"]
   },
   {
-    "category": "Frontend",
-    "items": ["React.js", "Next.js", "Vue.js", "Tailwind CSS", "jQuery"]
-  },
-  {
-    "category": "Backend",
-    "items": ["Laravel", "CodeIgniter", "GraphQL", "REST API"]
+    "category": "Frontend & Backend",
+    "items": ["Laravel", "React.js", "Next.js", "Nuxt.js", "Vue.js", "Tailwind CSS", "jQuery", "CodeIgniter"]
   },
   {
     "category": "Databases",
@@ -17,10 +13,6 @@
   },
   {
     "category": "DevOps & Infrastructure",
-    "items": ["Docker", "Kubernetes", "Nginx", "GitHub Actions", "Git"]
-  },
-  {
-    "category": "Tools & Design",
-    "items": ["Postman", "Figma"]
+    "items": ["Docker", "Nginx", "GitHub Actions", "Dokploy"]
   }
 ]

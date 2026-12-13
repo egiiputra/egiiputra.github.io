@@ -1,19 +1,33 @@
 ---
-import profile from '../data/profile.json';
+import { getContent } from '../i18n/content';
+import { getLang, localizePath, useTranslations } from '../i18n/utils';
 
+const lang = getLang(Astro);
+const t = useTranslations(lang);
+const { profile } = getContent(lang);
 const year = new Date().getFullYear();
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <footer class="mt-20 border-t border-border pt-6 text-sm text-muted">
   <div
     class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
   >
-    <p>© {year} {profile.name}. Built with Astro.</p>
+    <p>© {year} {profile.name}. {t('footer.built')}</p>
     <p class="flex flex-wrap gap-x-4 gap-y-1">
-      <a href={`${base}/projects`} class="hover:text-text">Projects</a>
-      <a href={`${base}/blog`} class="hover:text-text">Blog</a>
-      <a href={profile.github} class="hover:text-text">GitHub</a>
+      <a href={localizePath(lang, '/projects')} class="hover:text-text">
+        {t('footer.projects')}
+      </a>
+      <a href={localizePath(lang, '/blog')} class="hover:text-text">
+        {t('footer.blog')}
+      </a>
+      <a
+        href={profile.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-text"
+      >
+        {t('footer.github')}
+      </a>
     </p>
   </div>
 </footer>

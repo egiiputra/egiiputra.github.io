@@ -16,6 +16,8 @@ The default content is derived from [`cv.tex`](./cv.tex).
 | `src/data/education.json` | Education |
 | `src/data/skills.json` | Skill groups |
 | `src/data/certifications.json` | Certifications |
+| `src/data/id/*` | Indonesian translations of the files above |
+| `src/i18n/ui.ts` | UI strings (nav, headings, buttons) for each locale |
 | `src/content/blog/*.md` | Blog posts (Astro content collection) |
 
 Edit these files to update the site — no component changes required.
@@ -33,6 +35,15 @@ Edit these files to update the site — no component changes required.
 | `/blog` | `src/pages/blog/index.astro` | Blog index |
 | `/blog/[slug]` | `src/pages/blog/[slug].astro` | Blog post |
 
+English lives at the root (`/`); Indonesian is served under `/id`. Both locales
+render the same views from `src/views/`, so edit those to change layout. UI text
+comes from `src/i18n/ui.ts`, and locale-aware data is loaded through
+`src/i18n/content.ts`. Astro's i18n config is in `astro.config.mjs`.
+
+Blog posts are localized per locale. English is the default (`lang: en`); an
+Indonesian translation uses a `<slug>.id.md` filename, sets `lang: id`, and sets
+`routeSlug` to the English post's slug so both share the same URL.
+
 ## Blog posts
 
 Blog posts live in `src/content/blog/` as Markdown files. The collection schema
@@ -44,12 +55,14 @@ title: 'Your post title'
 description: 'A short summary shown on the index page.'
 publishDate: 2025-11-18
 tags: ['backend']
+lang: en
 ---
 ```
 
 Frontmatter is validated at build time — a missing or malformed field fails
 the build rather than rendering a broken page. Set `draft: true` to keep a post
-out of the published list.
+out of the published list. For a translation, add the `lang` and `routeSlug`
+fields as described above.
 
 ## Scroll animations
 

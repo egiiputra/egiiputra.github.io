@@ -1,11 +1,16 @@
 ---
-import profile from '../data/profile.json';
+import { getContent } from '../i18n/content';
+import { getLang, useTranslations } from '../i18n/utils';
+
+const lang = getLang(Astro);
+const t = useTranslations(lang);
+const { profile } = getContent(lang);
 
 const links = [
-  { label: 'Email', href: `mailto:${profile.email}`, icon: 'mail' },
-  { label: 'GitHub', href: profile.github, icon: 'github' },
-  { label: 'LinkedIn', href: profile.linkedin, icon: 'linkedin' },
-  { label: 'Résumé', href: profile.resume, icon: 'doc' },
+  { label: t('header.email'), href: `mailto:${profile.email}`, icon: 'mail' },
+  { label: t('header.github'), href: profile.github, icon: 'github' },
+  { label: t('header.linkedin'), href: profile.linkedin, icon: 'linkedin' },
+  { label: t('header.resume'), href: profile.resume, icon: 'doc' },
 ].filter((link) => Boolean(link.href));
 ---
 
@@ -39,6 +44,8 @@ const links = [
         <li>
           <a
             href={link.href}
+            target={link.href.startsWith('http') ? '_blank' : undefined}
+            rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
             class="inline-flex items-center gap-2 rounded-none border border-border bg-surface px-3.5 py-1.5 text-sm font-medium text-text transition-colors hover:border-accent/50 hover:bg-accent-soft hover:text-accent"
           >
             {link.icon === 'mail' && (

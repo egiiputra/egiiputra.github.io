@@ -1,0 +1,18 @@
+[
+  {
+    "category": "Bahasa Pemrograman",
+    "items": ["JavaScript", "TypeScript", "Python", "PHP", "Go", "SQL"]
+  },
+  {
+    "category": "Frontend & Backend",
+    "items": ["Laravel", "React.js", "Next.js", "Nuxt.js", "Vue.js", "Tailwind CSS", "jQuery", "CodeIgniter"]
+  },
+  {
+    "category": "Database",
+    "items": ["MySQL", "PostgreSQL", "Redis"]
+  },
+  {
+    "category": "DevOps & Infrastruktur",
+    "items": ["Docker", "Nginx", "GitHub Actions", "Dokploy"]
+  }
+]

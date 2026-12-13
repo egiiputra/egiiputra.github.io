@@ -1,5 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { getLang, localizePath, useTranslations } from '../i18n/utils';
+import { postSlug } from '../lib/blog';
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -7,22 +9,28 @@ interface Props {
 
 const { post } = Astro.props;
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const href = `${base}/blog/${post.id}`;
+const lang = getLang(Astro);
+const t = useTranslations(lang);
+const href = localizePath(lang, `/blog/${postSlug(post)}`);
 
-const date = post.data.publishDate.toLocaleDateString('en-GB', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-});
+const date = post.data.publishDate.toLocaleDateString(
+  lang === 'id' ? 'id-ID' : 'en-GB',
+  {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }
+);
 
 // Rough reading time: 220 words per minute.
 const words = (post.body ?? '').trim().split(/\s+/).length;
 const minutes = Math.max(1, Math.round(words / 220));
 ---
 
-<article
-  class="card card-hover flex h-full flex-col p-5"
+<a
+  href={href}
+  aria-label={post.data.title}
+  class="card card-hover flex h-full flex-col p-5 text-text hover:text-text"
   data-reveal
 >
   <div class="meta-row">
@@ -30,11 +38,11 @@ const minutes = Math.max(1, Math.round(words / 220));
       {date}
     </time>
     <span aria-hidden="true">·</span>
-    <span>{minutes} min read</span>
+    <span>{minutes} {t('card.readUnit')}</span>
   </div>
 
-  <h3 class="mt-3 text-base font-semibold tracking-tight">
-    <a href={href} class="text-text hover:text-accent">{post.data.title}</a>
+  <h3 class="mt-3 text-base font-semibold tracking-tight text-text">
+    {post.data.title}
   </h3>
 
   <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">
@@ -50,4 +58,4 @@ const minutes = Math.max(1, Math.round(words / 220));
       </div>
     )
   }
-</article>
+</a>
