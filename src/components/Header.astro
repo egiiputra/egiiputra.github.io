@@ -44,6 +44,8 @@ const links = [
         <li>
           <a
             href={link.href}
+            target={link.href.startsWith('http') ? '_blank' : undefined}
+            rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
             class="inline-flex items-center gap-2 rounded-none border border-border bg-surface px-3.5 py-1.5 text-sm font-medium text-text transition-colors hover:border-accent/50 hover:bg-accent-soft hover:text-accent"
           >
             {link.icon === 'mail' && (

@@ -20,7 +20,12 @@ const year = new Date().getFullYear();
       <a href={localizePath(lang, '/blog')} class="hover:text-text">
         {t('footer.blog')}
       </a>
-      <a href={profile.github} class="hover:text-text">
+      <a
+        href={profile.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-text"
+      >
         {t('footer.github')}
       </a>
     </p>
