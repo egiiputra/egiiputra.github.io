@@ -1,5 +1,8 @@
 ---
-import skills from '../data/skills.json';
+import { getContent } from '../i18n/content';
+import { getLang } from '../i18n/utils';
+
+const { skills } = getContent(getLang(Astro));
 ---
 
 <div class="grid gap-4 sm:grid-cols-2">

@@ -1,5 +1,8 @@
 ---
-import experience from '../data/experience.json';
+import { getContent } from '../i18n/content';
+import { getLang } from '../i18n/utils';
+
+const { experience } = getContent(getLang(Astro));
 ---
 
 <ol class="relative space-y-4">

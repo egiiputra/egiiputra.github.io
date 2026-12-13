@@ -1,0 +1,26 @@
+[
+  {
+    "category": "Bahasa Pemrograman",
+    "items": ["JavaScript", "TypeScript", "Python", "PHP", "Go", "SQL"]
+  },
+  {
+    "category": "Frontend",
+    "items": ["React.js", "Next.js", "Vue.js", "Tailwind CSS", "jQuery"]
+  },
+  {
+    "category": "Backend",
+    "items": ["Laravel", "CodeIgniter", "GraphQL", "REST API"]
+  },
+  {
+    "category": "Basis Data",
+    "items": ["MySQL", "PostgreSQL", "Redis"]
+  },
+  {
+    "category": "DevOps & Infrastruktur",
+    "items": ["Docker", "Kubernetes", "Nginx", "GitHub Actions", "Git"]
+  },
+  {
+    "category": "Alat & Desain",
+    "items": ["Postman", "Figma"]
+  }
+]

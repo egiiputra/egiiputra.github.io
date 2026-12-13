@@ -7,9 +7,11 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    routeSlug: z.string().optional(),
     publishDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
+    lang: z.enum(['en', 'id']).default('en'),
     draft: z.boolean().optional(),
   }),
 });

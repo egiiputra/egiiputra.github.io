@@ -1,5 +1,6 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
+import { postSlug } from '../../../lib/blog';
 import { renderOgPng } from '../../../lib/og-image';
 
 interface BlogProps {
@@ -8,10 +9,13 @@ interface BlogProps {
 }
 
 export const getStaticPaths = (async () => {
-  const posts = await getCollection('blog', ({ data }) => data.draft !== true);
+  const posts = await getCollection(
+    'blog',
+    ({ data }) => data.draft !== true && data.lang === 'en'
+  );
 
   return posts.map((post) => ({
-    params: { slug: post.id },
+    params: { slug: postSlug(post) },
     props: {
       title: post.data.title,
       footer: [

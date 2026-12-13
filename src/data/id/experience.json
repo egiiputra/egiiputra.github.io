@@ -1,0 +1,43 @@
+[
+  {
+    "company": "PT Kedata Indonesia Digital",
+    "role": "Pengembang Frontend",
+    "location": "D.I. Yogyakarta (Gabungan)",
+    "period": "Okt 2025 – Apr 2026",
+    "highlights": [
+      "Menerjemahkan desain Figma menjadi aplikasi Next.js berfidelitas tinggi, memastikan akurasi piksel sempurna dan responsivitas penuh di semua perangkat.",
+      "Mengintegrasikan internasionalisasi (i18n) untuk meningkatkan aksesibilitas dan mendukung audiens global, khususnya pengguna berbahasa Inggris.",
+      "Membangun lapisan data yang mulus dengan menghubungkan frontend ke API RESTful dan GraphQL.",
+      "Merekayasa pustaka komponen modular yang dapat digunakan ulang untuk mempercepat pengembangan dan secara signifikan mengurangi duplikasi kode."
+    ],
+    "technologies": [
+      "JavaScript",
+      "React.js",
+      "Next.js",
+      "TailwindCSS",
+      "PHP",
+      "Laravel",
+      "Docker",
+      "GitHub Actions"
+    ]
+  },
+  {
+    "company": "Wirausaha Mandiri",
+    "role": "Pengembang Web Lepas",
+    "location": "Jarak Jauh",
+    "period": "Jan 2023 – Okt 2025",
+    "highlights": [
+      "Mengembangkan fitur baru pada aplikasi web klien, memperbaiki bug, dan meningkatkan performa melalui optimasi kueri lanjutan.",
+      "Mengumpulkan dan menganalisis kebutuhan klien untuk merancang serta mengimplementasikan fitur aplikasi yang sesuai.",
+      "Membangun sistem ujian berbasis komputer untuk Pekan Sosiologi Nasional 2023 di Universitas Trunojoyo Madura."
+    ],
+    "technologies": [
+      "PHP",
+      "Laravel",
+      "CodeIgniter",
+      "JavaScript",
+      "jQuery",
+      "MySQL"
+    ]
+  }
+]

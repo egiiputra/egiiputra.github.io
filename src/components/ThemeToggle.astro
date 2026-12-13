@@ -1,10 +1,13 @@
 ---
+import { getLang, useTranslations } from '../i18n/utils';
+
+const t = useTranslations(getLang(Astro));
 ---
 
 <button
   id="theme-toggle"
   type="button"
-  aria-label="Toggle color theme"
+  aria-label={t('theme.toggle')}
   class="inline-flex h-9 w-9 items-center justify-center rounded-none border border-border bg-surface text-muted transition-colors hover:border-accent/50 hover:text-accent"
 >
   <svg

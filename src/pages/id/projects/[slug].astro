@@ -1,0 +1,15 @@
+---
+import ProjectView from '../../../views/ProjectView.astro';
+import { getContent } from '../../../i18n/content';
+
+export function getStaticPaths() {
+  return getContent('en').projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { slug: project.slug },
+  }));
+}
+
+const { slug } = Astro.props;
+---
+
+<ProjectView slug={slug} />

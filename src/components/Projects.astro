@@ -1,7 +1,9 @@
 ---
-import projects from '../data/projects.json';
+import { getContent } from '../i18n/content';
+import { getLang } from '../i18n/utils';
 import ProjectCard from './ProjectCard.astro';
 
+const { projects } = getContent(getLang(Astro));
 const selected = projects.filter((project) => project.selected);
 ---
 

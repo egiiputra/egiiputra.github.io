@@ -1,11 +1,16 @@
 ---
-import profile from '../data/profile.json';
+import { getContent } from '../i18n/content';
+import { getLang, useTranslations } from '../i18n/utils';
+
+const lang = getLang(Astro);
+const t = useTranslations(lang);
+const { profile } = getContent(lang);
 
 const links = [
-  { label: 'Email', href: `mailto:${profile.email}`, icon: 'mail' },
-  { label: 'GitHub', href: profile.github, icon: 'github' },
-  { label: 'LinkedIn', href: profile.linkedin, icon: 'linkedin' },
-  { label: 'Résumé', href: profile.resume, icon: 'doc' },
+  { label: t('header.email'), href: `mailto:${profile.email}`, icon: 'mail' },
+  { label: t('header.github'), href: profile.github, icon: 'github' },
+  { label: t('header.linkedin'), href: profile.linkedin, icon: 'linkedin' },
+  { label: t('header.resume'), href: profile.resume, icon: 'doc' },
 ].filter((link) => Boolean(link.href));
 ---
 

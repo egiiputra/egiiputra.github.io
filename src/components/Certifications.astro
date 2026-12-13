@@ -1,5 +1,8 @@
 ---
-import certifications from '../data/certifications.json';
+import { getContent } from '../i18n/content';
+import { getLang } from '../i18n/utils';
+
+const { certifications } = getContent(getLang(Astro));
 ---
 
 <div class="divide-y divide-border">

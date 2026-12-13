@@ -11,6 +11,11 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'ignore',
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'id'],
+    routing: { prefixDefaultLocale: false },
+  },
   build: {
     format: 'directory',
   },

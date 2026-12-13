@@ -1,0 +1,99 @@
+[
+  {
+    "slug": "lensa-uu-dpr-ri",
+    "name": "Lensa UU DPR RI",
+    "category": "Portal Informasi Hukum",
+    "role": "Pengembang Fullstack",
+    "period": "",
+    "selected": true,
+    "description": "Portal dokumentasi informasi hukum untuk Dewan Perwakilan Rakyat Republik Indonesia (DPR RI).",
+    "longDescription": "Lensa UU DPR RI adalah portal informasi hukum publik untuk menjelajahi peraturan perundang-undangan Indonesia. Pipeline data Python mengonversi 765 dokumen Excel/Word yang tervalidasi skema menjadi JSON dan menyemainya ke skema MySQL yang ternormalisasi, sementara mesin teks konsolidasi menggabungkan tambalan perubahan ke dalam undang-undang dasar pada tingkat pasal/ayat dengan pelacakan status dan versi per klausul.",
+    "url": "",
+    "highlights": [
+      "Merekayasa pipeline data Python yang mengonversi 765 dokumen Excel/Word tervalidasi skema menjadi JSON dan menyemainya ke skema MySQL yang ternormalisasi.",
+      "Membangun mesin teks konsolidasi yang menggabungkan tambalan perubahan ke dalam undang-undang dasar pada tingkat pasal/ayat dengan pelacakan status dan versi per klausul.",
+      "Mengoptimalkan performa dengan memuat tab secara lazy melalui AJAX, menyimpan cache kueri beranda, dan menyalurkan lampiran PDF/pindaian dari MinIO/S3 dengan fallback lokal."
+    ],
+    "outcomes": [],
+    "technologies": [
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "Tailwind CSS",
+      "Alpine.js",
+      "Python"
+    ]
+  },
+  {
+    "slug": "teman-hati",
+    "name": "Teman Hati",
+    "category": "Platform Konsultasi Psikologi",
+    "role": "Pengembang Fullstack",
+    "period": "",
+    "selected": true,
+    "description": "Platform back-office yang mencakup seluruh siklus konsultasi psikologis.",
+    "longDescription": "Teman Hati adalah platform back-office full-stack untuk mengelola seluruh siklus konsultasi psikologis. Data pribadi sensitif dan data medis dilindungi dengan enkripsi yang dapat dicari, dan matriks akses berbasis peran yang digerakkan basis data mengatur modul mana yang dapat dijangkau tiap peran.",
+    "url": "",
+    "highlights": [
+      "Membangun platform full-stack yang mencakup seluruh siklus konsultasi psikologis.",
+      "Menerapkan enkripsi yang dapat dicari untuk data pribadi dan medis melalui trait blind-index HMAC-SHA256 khusus, selaras dengan UU PDP / ISO 27001, serta jejak audit dua lapis.",
+      "Merancang matriks RBAC yang digerakkan basis data (4 peran × 17 modul) dan pembangun surat berbasis blok dengan mesin jsPDF sisi klien khusus untuk dokumen A4 multi-halaman."
+    ],
+    "outcomes": [],
+    "technologies": [
+      "PHP",
+      "Laravel",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "Alpine.js"
+    ]
+  },
+  {
+    "slug": "belibis-utm",
+    "name": "Belibis UTM",
+    "category": "Sistem Manajemen Pembelajaran",
+    "role": "Pengembang Fullstack",
+    "period": "",
+    "selected": true,
+    "description": "Aplikasi sistem manajemen pembelajaran untuk penyampaian mata kuliah universitas.",
+    "longDescription": "Belibis UTM adalah sistem manajemen pembelajaran yang dibangun untuk penyampaian mata kuliah universitas, mencakup pengelolaan kelas, undangan anggota, pengumuman, komentar, dan pengumpulan tugas.",
+    "url": "",
+    "highlights": [
+      "Mengembangkan fitur aplikasi termasuk banner kelas khusus, undangan anggota kelas, pengiriman komentar, dan pengumpulan tugas.",
+      "Melakukan pengujian fitur aplikasi web untuk memastikan fungsionalitas yang semestinya.",
+      "Mengamankan input teks terhadap serangan XSS dan SQL injection."
+    ],
+    "outcomes": [],
+    "technologies": [
+      "PHP",
+      "CodeIgniter",
+      "Bootstrap",
+      "jQuery",
+      "MySQL"
+    ]
+  },
+  {
+    "slug": "leukemia-lens",
+    "name": "Leukemia Lens",
+    "category": "Aplikasi Web Machine Learning",
+    "role": "Pengembang",
+    "period": "",
+    "selected": false,
+    "description": "Aplikasi web untuk klasifikasi gambar leukemia yang didukung model CNN.",
+    "longDescription": "Leukemia Lens adalah aplikasi web untuk mengklasifikasikan leukemia dari gambar. Jaringan saraf konvolusional yang dilatih dengan arsitektur GoogLeNet menghasilkan prediksi, disajikan melalui backend FastAPI dan front end React, dengan inferensi batch yang mengekspor hasil ke CSV.",
+    "url": "https://github.com/egiiputra/leukemia-lens",
+    "highlights": [
+      "Melatih model CNN menggunakan arsitektur GoogLeNet hingga mencapai akurasi 99,5%.",
+      "Membangun antarmuka web dengan pustaka React.",
+      "Mengembangkan fitur inferensi batch yang menyimpan hasil ke berkas CSV."
+    ],
+    "outcomes": [],
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "TensorFlow",
+      "JavaScript",
+      "React"
+    ]
+  }
+]

@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Section from '../components/Section.astro';
+import Header from '../components/Header.astro';
+import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+import Skills from '../components/Skills.astro';
+import Certifications from '../components/Certifications.astro';
+import PostCard from '../components/PostCard.astro';
+import Reveal from '../components/Reveal.astro';
+import EnAbout from '../data/about.md';
+import IdAbout from '../data/id/about.md';
+import { getContent } from '../i18n/content';
+import { getLang, localizePath, useTranslations } from '../i18n/utils';
+import { getPosts } from '../lib/blog';
+
+const lang = getLang(Astro);
+const t = useTranslations(lang);
+const { profile } = getContent(lang);
+const About = lang === 'id' ? IdAbout : EnAbout;
+
+const allPosts = await getPosts(lang);
+const posts = allPosts.slice(0, 3);
+
+const description =
+  lang === 'id'
+    ? `Situs pribadi ${profile.name}, ${profile.title} yang berbasis di ${profile.location}.`
+    : `Personal website of ${profile.name}, ${profile.title} based in ${profile.location}.`;
+---
+
+<BaseLayout title={`${profile.name} — ${profile.title}`} description={description}>
+  <div id="top" class="min-h-screen">
+    <SiteHeader />
+
+    <main class="mx-auto w-full max-w-5xl px-5 pt-24 pb-20 sm:px-6">
+      <Header />
+
+      <div class="mt-16 space-y-16">
+        <Section id="about" title={t('section.about')}>
+          <div class="prose-about" data-reveal>
+            <About />
+          </div>
+        </Section>
+
+        <Section id="experience" title={t('section.experience')}>
+          <div data-reveal>
+            <Experience />
+          </div>
+        </Section>
+
+        <Section id="projects" title={t('section.projects')}>
+          <div data-reveal>
+            <Projects />
+          </div>
+          <a
+            href={localizePath(lang, '/projects')}
+            class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover"
+          >
+            {t('home.projectsAll')}
+            <svg
+              class="h-3.5 w-3.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </Section>
+
+        <Section id="blog" title={t('section.blog')}>
+          <div class="grid gap-4 sm:grid-cols-2" data-reveal-group>
+            {posts.map((post) => <PostCard post={post} />)}
+          </div>
+          <a
+            href={localizePath(lang, '/blog')}
+            class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover"
+          >
+            {t('home.blogAll')}
+            <svg
+              class="h-3.5 w-3.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </Section>
+
+        <Section id="skills" title={t('section.skills')}>
+          <div data-reveal>
+            <Skills />
+          </div>
+        </Section>
+
+        <Section id="certifications" title={t('section.certifications')}>
+          <div data-reveal>
+            <Certifications />
+          </div>
+        </Section>
+      </div>
+
+      <SiteFooter />
+    </main>
+  </div>
+
+  <Reveal />
+</BaseLayout>
