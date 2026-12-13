@@ -16,13 +16,18 @@ const t = useTranslations(lang);
 const href = localizePath(lang, `/projects/${slug}`);
 ---
 
-<article class="card card-hover flex h-full flex-col p-5" data-reveal>
+<a
+  href={href}
+  aria-label={name}
+  class="card card-hover flex h-full flex-col p-5 text-text hover:text-text"
+  data-reveal
+>
   <p class="text-xs font-semibold tracking-[0.14em] text-accent uppercase">
     {category}
   </p>
 
-  <h3 class="mt-2 text-base font-semibold tracking-tight">
-    <a href={href} class="text-text hover:text-accent">{name}</a>
+  <h3 class="mt-2 text-base font-semibold tracking-tight text-text">
+    {name}
   </h3>
 
   <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{description}</p>
@@ -37,10 +42,7 @@ const href = localizePath(lang, `/projects/${slug}`);
     )
   }
 
-  <a
-    href={href}
-    class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover"
-  >
+  <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
     {t('card.viewProject')}
     <svg
       class="h-3.5 w-3.5"
@@ -54,5 +56,5 @@ const href = localizePath(lang, `/projects/${slug}`);
     >
       <path d="M5 12h14M12 5l7 7-7 7" />
     </svg>
-  </a>
-</article>
+  </span>
+</a>
