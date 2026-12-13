@@ -18,6 +18,7 @@ export default defineConfig({
   },
   build: {
     format: 'directory',
+    inlineStylesheets: 'always',
   },
   vite: {
     plugins: [tailwindcss()],

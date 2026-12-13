@@ -1,5 +1,15 @@
 @import 'tailwindcss';
 
+/* Self-hosted variable font (latin subset) so the page has no render-blocking
+   third-party stylesheet request. */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('../assets/jetbrains-mono.woff2') format('woff2');
+}
+
 /* Opt into class-based dark mode so the toggle can control it. */
 @custom-variant dark (&:where(.dark, .dark *));
 

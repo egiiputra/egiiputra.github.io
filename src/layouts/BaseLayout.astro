@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import fontUrl from '../assets/jetbrains-mono.woff2?url';
 import { getLang, switchLocalePath } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 
@@ -28,6 +29,13 @@ const alternate = (target: Lang) =>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href={favicon} />
+    <link
+      rel="preload"
+      href={fontUrl}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="canonical" href={Astro.url} />
     <link rel="alternate" hreflang="en" href={alternate('en')} />
     <link rel="alternate" hreflang="id" href={alternate('id')} />
@@ -51,13 +59,6 @@ const alternate = (target: Lang) =>
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
-    />
 
     <script is:inline>
       (() => {
