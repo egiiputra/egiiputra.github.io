@@ -1,4 +1,4 @@
-Pengembang fullstack dengan fokus frontend, membangun aplikasi web yang cepat
+Fullstack Developer dengan fokus frontend, membangun aplikasi web yang cepat
 dan aksesibel dengan JavaScript, TypeScript, serta framework modern seperti
 Next.js dan Vue.js. Nyaman bekerja lintas stack — dari antarmuka yang presisi dan
 pustaka komponen yang dapat digunakan ulang hingga lapisan data RESTful dan

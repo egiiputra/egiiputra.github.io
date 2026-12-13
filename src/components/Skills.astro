@@ -1,24 +1,22 @@
 ---
-import { getContent } from '../i18n/content';
-import { getLang } from '../i18n/utils';
+import { getContent } from "../i18n/content";
+import { getLang } from "../i18n/utils";
 
 const { skills } = getContent(getLang(Astro));
 ---
 
 <div class="grid gap-4 sm:grid-cols-2">
-  {
-    skills.map((group) => (
-      <div class="card p-5">
-        <p class="mb-3 flex items-center gap-2 text-sm font-semibold text-text">
-          <span class="font-mono text-accent">#</span>
-          {group.category}
-        </p>
-        <div class="flex flex-wrap gap-2">
-          {group.items.map((item) => (
-            <span class="chip-neutral">{item}</span>
-          ))}
+    {skills.map((group) => (
+        <div class="card p-5">
+            <p class="mb-3 flex items-center gap-2 text-sm font-semibold text-text">
+                <span class="font-mono text-accent">###</span>
+                {group.category}
+            </p>
+            <div class="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                    <span class="chip-neutral">{item}</span>
+                ))}
+            </div>
         </div>
-      </div>
-    ))
-  }
+    ))}
 </div>
